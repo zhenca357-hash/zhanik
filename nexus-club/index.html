@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — компьютерный клуб 24/7 · Онлайн-бронирование ПК</title>
+  <meta name="description" content="NEXUS — компьютерный клуб нового поколения в Астане. RTX 40-й серии, мониторы до 360 Гц, VIP-зал, Bootcamp и PS5. Онлайн-бронирование, бонусная программа, круглосуточно.">
+  <meta name="keywords" content="компьютерный клуб, киберклуб, бронирование ПК, компьютерный клуб Астана, bootcamp, PS5">
+  <meta name="theme-color" content="#0a0c13">
+  <meta property="og:title" content="NEXUS — компьютерный клуб 24/7">
+  <meta property="og:description" content="Топовое железо, онлайн-бронирование и бонусы за каждую игру.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300e0b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M19 46V18h6l14 18V18h6v28h-6L25 28v18z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><div style="padding:20px;background:#ff4d6d;color:#fff;text-align:center">Для работы сайта включите JavaScript в браузере.</div></noscript>
+
+  <!-- ████████████████████████  ЭКРАН 1: САЙТ КЛУБА  ████████████████████████ -->
+  <div class="view" id="view-landing">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ====================== Шапка ====================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="NEXUS — на главную">
+        <span class="logo__mark">N</span>
+        <span class="logo__text"><span data-setting="clubName">NEXUS</span><small>computer club</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#zones">Зоны</a>
+        <a href="#map">Свободные ПК</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#loyalty">Бонусы</a>
+        <a href="#promo">Акции</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header__actions">
+        <a href="#/login" class="btn btn--outline btn--sm" id="authBtn">Войти</a>
+        <button type="button" class="btn btn--primary btn--sm" data-book>Забронировать</button>
+        <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================== Первый экран ====================== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>Открыто 24/7 · <span data-setting="address"></span></span>
+          <h1 id="heroTitle">Играй на <span class="gradient-text">максималках</span> в клубе нового поколения</h1>
+          <p class="hero__lead">33 игровых места с видеокартами RTX 40-й серии, мониторы до 360 Гц, отдельная bootcamp-комната для команд
+            и PS5-лаунж. Бронируй компьютер онлайн за 30 секунд и получай 5% бонусами с каждой игры.</p>
+          <div class="hero__cta">
+            <button type="button" class="btn btn--primary btn--lg" data-book>Забронировать ПК</button>
+            <a href="#map" class="btn btn--outline btn--lg">Свободные места</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Свободно сейчас</dt><dd><span id="heroFree">—</span><small> / <span id="heroTotal">—</span></small></dd></div>
+            <div><dt>Цена от</dt><dd><span id="heroPrice">—</span><small> ₸/час</small></dd></div>
+            <div><dt>Рейтинг на картах</dt><dd>4.9<small> ★</small></dd></div>
+          </dl>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="live-card">
+            <div class="live-card__head">
+              <span class="badge badge--success"><span class="dot dot--pulse"></span>LIVE</span>
+              <span class="muted" id="liveClock">--:--:--</span>
+            </div>
+            <div class="live-card__title">Загрузка клуба прямо сейчас</div>
+            <div class="live-card__value"><span id="liveLoad">0</span>%</div>
+            <div class="progress"><div class="progress__bar" id="liveLoadBar" style="width:0"></div></div>
+            <ul class="live-card__zones" id="liveZones"></ul>
+          </div>
+          <div class="floating-chip chip-1">🎮 RTX 4080 Super</div>
+          <div class="floating-chip chip-2">⚡ до 360 Гц</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== Преимущества ====================== -->
+    <section class="features" aria-label="Преимущества клуба">
+      <div class="container features__grid">
+        <article class="feature reveal"><div class="feature__icon">🚀</div><h3>Топовое железо</h3><p>Обновляем парк каждые 2 года. Все игры на высоких настройках со стабильным FPS.</p></article>
+        <article class="feature reveal"><div class="feature__icon">🌐</div><h3>Интернет 1 Гбит/с</h3><p>Два независимых провайдера и низкий пинг до игровых серверов в Алматы и Москве.</p></article>
+        <article class="feature reveal"><div class="feature__icon">🍕</div><h3>Бар без отрыва от игры</h3><p>Заказывай напитки и еду из личного кабинета — принесём прямо к компьютеру.</p></article>
+        <article class="feature reveal"><div class="feature__icon">🛡️</div><h3>Чисто и безопасно</h3><p>Дезинфекция периферии после каждого гостя, видеонаблюдение и охрана 24/7.</p></article>
+      </div>
+    </section>
+
+    <!-- ====================== Зоны ====================== -->
+    <section class="section" id="zones" aria-labelledby="zonesTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Игровые зоны</span>
+          <h2 id="zonesTitle">Выбери свой формат игры</h2>
+          <p>Четыре зоны под любые задачи — от вечерней катки с друзьями до подготовки команды к турниру.</p>
+        </div>
+        <div class="zones__grid" id="zonesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================== Карта клуба ====================== -->
+    <section class="section section--alt" id="map" aria-labelledby="mapTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Онлайн-карта</span>
+          <h2 id="mapTitle">Свободные компьютеры в реальном времени</h2>
+          <p>Нажмите на свободный компьютер, чтобы забронировать его. Данные обновляются автоматически.</p>
+        </div>
+        <div class="map-toolbar">
+          <div class="tabs tabs--inline" id="mapView" aria-label="Вид карты">
+            <button type="button" class="tab" data-view="plan">🗺 Схема зала</button>
+            <button type="button" class="tab" data-view="grid">▦ Плитки</button>
+          </div>
+          <div class="chips" id="mapFilter" role="tablist" aria-label="Фильтр по зонам"></div>
+          <div class="legend">
+            <span><i class="l-free"></i>Свободен</span>
+            <span><i class="l-reserved"></i>Скоро бронь</span>
+            <span><i class="l-busy"></i>Занят</span>
+            <span><i class="l-maint"></i>Обслуживание</span>
+          </div>
+        </div>
+        <div class="club-map" id="clubMap"></div>
+        <p class="map-note">Обновлено: <span id="mapUpdated">—</span> · Бронь удерживается 30 минут после начала</p>
+      </div>
+    </section>
+
+    <!-- ====================== Тарифы ====================== -->
+    <section class="section" id="tariffs" aria-labelledby="tariffsTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Цены</span>
+          <h2 id="tariffsTitle">Прозрачные тарифы без скрытых платежей</h2>
+          <p>Чем дольше играешь — тем дешевле час. Скидки пакетов суммируются со скидкой вашего уровня.</p>
+        </div>
+        <div class="tariffs__layout">
+          <div>
+            <div class="table-wrap">
+              <table class="table price-table">
+                <caption class="sr-only">Стоимость игры по зонам</caption>
+                <thead><tr><th scope="col">Зона</th><th scope="col" class="num">1 час</th><th scope="col" class="num">3 часа <span class="text-success">−10%</span></th><th scope="col" class="num">5 часов <span class="text-success">−15%</span></th><th scope="col" class="num">Ночь 22–08</th></tr></thead>
+                <tbody id="priceTable"></tbody>
+              </table>
+            </div>
+            <div class="tariff-notes">
+              <div class="tariff-note"><b>Поминутный возврат</b>Ушли раньше — вернём остаток на баланс</div>
+              <div class="tariff-note"><b>Бронь без переплат</b>Бесплатная отмена за 1 час до начала</div>
+              <div class="tariff-note"><b>Студентам −10%</b>По будням с 10:00 до 16:00 на кассе</div>
+            </div>
+          </div>
+          <aside class="card calc" aria-labelledby="calcTitle">
+            <h3 class="card__title mb-2" id="calcTitle">Калькулятор стоимости</h3>
+            <div class="field"><label for="calcZone">Зона</label><select class="input" id="calcZone"></select></div>
+            <div class="field"><span class="field__label">Тариф</span>
+              <div class="tabs"><button type="button" class="tab is-active" data-calc-tariff="hour">Почасовой</button><button type="button" class="tab" data-calc-tariff="night">Ночной пакет</button></div>
+            </div>
+            <div class="field" id="calcHoursField"><label for="calcHours">Время игры: <b id="calcHoursVal">2 часа</b></label>
+              <input type="range" class="range" id="calcHours" min="1" max="12" value="2"></div>
+            <div class="muted small" id="calcInfo"></div>
+            <div class="calc__old" id="calcOld"></div>
+            <div class="calc__total" id="calcTotal">0 ₸</div>
+            <div class="muted small mb-2" id="calcBonus"></div>
+            <button type="button" class="btn btn--primary btn--block" id="calcBook">Забронировать</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== Бонусная программа ====================== -->
+    <section class="section section--alt" id="loyalty" aria-labelledby="loyaltyTitle">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <span class="section__eyebrow">Программа лояльности</span>
+          <h2 id="loyaltyTitle">Играй больше — плати меньше</h2>
+          <p>Уровень растёт автоматически вместе с суммой ваших игр. Скидка действует навсегда.</p>
+        </div>
+        <div class="levels" id="levels"></div>
+        <div class="loyalty-perks">
+          <div class="perk"><span class="perk__icon">💎</span><div><b>5% бонусами</b>с каждой оплаты сеанса, брони и заказа в баре</div></div>
+          <div class="perk"><span class="perk__icon">🔁</span><div><b>1 бонус = 1 ₸</b>обменивайте бонусы на баланс в личном кабинете от 500 шт.</div></div>
+          <div class="perk"><span class="perk__icon">🎁</span><div><b>500 бонусов</b>в подарок сразу после регистрации</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== Акции ====================== -->
+    <section class="section" id="promo" aria-labelledby="promoTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Акции</span>
+          <h2 id="promoTitle">Выгодные предложения</h2>
+        </div>
+        <div class="promo__grid">
+          <article class="promo-card promo-card--hl reveal">
+            <span class="badge badge--primary promo-card__tag">Новым гостям</span>
+            <h3>+500 ₸ к первому пополнению</h3>
+            <p>Зарегистрируйтесь, пополните баланс от 1 500 ₸ и введите промокод — бонус зачислится мгновенно.</p>
+            <span class="promo-code">WELCOME <button type="button" class="btn btn--xs btn--outline" data-copy="WELCOME">Копировать</button></span>
+          </article>
+          <article class="promo-card reveal">
+            <span class="badge badge--success promo-card__tag">Пополнение</span>
+            <h3>+20% на баланс</h3>
+            <p>При пополнении от 5 000 ₸ начислим ещё 20% сверху. Один раз на аккаунт.</p>
+            <span class="promo-code">NEXUS20 <button type="button" class="btn btn--xs btn--outline" data-copy="NEXUS20">Копировать</button></span>
+          </article>
+          <article class="promo-card reveal">
+            <span class="badge badge--warning promo-card__tag">Каждый день</span>
+            <h3>Ночной пакет</h3>
+            <p>С 22:00 до 08:00 по фиксированной цене — от <b id="nightFrom">3000</b> ₸ за 10 часов. Выгода до 55%.</p>
+            <a href="#tariffs" class="btn btn--sm btn--outline" style="align-self:flex-start">Смотреть цены</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== Отзывы ====================== -->
+    <section class="section section--alt" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <span class="section__eyebrow">Отзывы</span>
+          <h2 id="reviewsTitle">Что говорят гости</h2>
+        </div>
+        <div class="reviews" id="reviews" aria-roledescription="карусель">
+          <div class="reviews__viewport"><div class="reviews__track" id="reviewsTrack"></div></div>
+          <div class="reviews__controls">
+            <button type="button" class="btn btn--icon btn--outline" id="revPrev" aria-label="Предыдущий отзыв">‹</button>
+            <div class="reviews__dots" id="revDots"></div>
+            <button type="button" class="btn btn--icon btn--outline" id="revNext" aria-label="Следующий отзыв">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== FAQ ====================== -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <span class="section__eyebrow">FAQ</span>
+          <h2 id="faqTitle">Частые вопросы</h2>
+        </div>
+        <div class="faq">
+          <details open><summary>Как забронировать компьютер?</summary><p>Зарегистрируйтесь на сайте, пополните баланс и выберите свободный ПК на онлайн-карте. Стоимость брони списывается с баланса, а компьютер автоматически запускается для вас в назначенное время.</p></details>
+          <details><summary>Можно ли отменить бронь?</summary><p>Да, в личном кабинете. Если до начала больше часа — вернём 100% на баланс, если меньше — 50%. Если вы не пришли в течение 30 минут после начала, бронь снимается.</p></details>
+          <details><summary>С какого возраста можно играть?</summary><p>Днём (до 22:00) — с 14 лет, ночью — только с 18 лет. Гостям до 18 лет нужно согласие родителей, бланк выдаст администратор.</p></details>
+          <details><summary>Можно ли прийти со своей мышкой и клавиатурой?</summary><p>Конечно. На всех ПК есть свободные USB-порты и стандартные драйверы. Администратор поможет установить ПО для вашей периферии.</p></details>
+          <details><summary>Что будет, если я уйду раньше?</summary><p>Попросите администратора завершить сеанс — неиспользованное время вернётся на баланс пропорционально. Для гостей без аккаунта возврат выдаётся наличными.</p></details>
+          <details><summary>Какие игры установлены?</summary><p>Более 120 игр: CS2, Dota 2, Valorant, PUBG, Fortnite, Apex Legends, GTA V, Rust, Minecraft, League of Legends и другие. Steam, Epic Games, Battle.net и Riot Client — уже на ПК, входите в свой аккаунт.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== Контакты ====================== -->
+    <section class="section section--alt" id="contacts" aria-labelledby="contactsTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Контакты</span>
+          <h2 id="contactsTitle">Ждём вас в клубе</h2>
+        </div>
+        <div class="contacts__grid">
+          <div class="card">
+            <ul class="contact-list">
+              <li><span class="contact-list__icon">📍</span><div><small>Адрес</small><b data-setting="address"></b><small data-setting="metro"></small></div></li>
+              <li><span class="contact-list__icon">📞</span><div><small>Телефон</small><a data-setting-href="tel" data-setting="phone"></a></div></li>
+              <li><span class="contact-list__icon">✉️</span><div><small>E-mail</small><a data-setting-href="mailto" data-setting="email"></a></div></li>
+              <li><span class="contact-list__icon">🕒</span><div><small>Режим работы</small><b data-setting="hours"></b></div></li>
+            </ul>
+            <hr class="divider">
+            <h3 class="card__title mb-2">Задать вопрос или заказать мероприятие</h3>
+            <form id="contactForm" novalidate>
+              <div class="field-row">
+                <div class="field"><label for="cfName">Ваше имя</label><input class="input" id="cfName" name="name" autocomplete="given-name" maxlength="40" required></div>
+                <div class="field"><label for="cfPhone">Телефон</label><input class="input" id="cfPhone" name="phone" autocomplete="tel" required></div>
+              </div>
+              <div class="field"><label for="cfText">Сообщение</label><textarea class="input" id="cfText" name="text" rows="4" maxlength="1000" placeholder="Например: хотим провести день рождения на 10 человек" required></textarea>
+                <span class="field__hint"><span id="cfCount">0</span>/1000</span></div>
+              <div class="field"><label class="checkbox"><input type="checkbox" id="cfAgree" required> <span>Согласен на обработку персональных данных согласно <button type="button" class="link-inline" data-privacy style="background:none;border:0;padding:0;color:var(--primary-2);cursor:pointer">политике конфиденциальности</button></span></label></div>
+              <button type="submit" class="btn btn--primary">Отправить</button>
+            </form>
+          </div>
+          <div class="map-frame">
+            <iframe title="Клуб NEXUS на карте" loading="lazy" referrerpolicy="no-referrer"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=71.4100%2C51.1180%2C71.4450%2C51.1300&amp;layer=mapnik&amp;marker=51.1240%2C71.4280"></iframe>
+          </div>
+        </div>
+
+        <div class="cta-banner mt-3 reveal">
+          <div><h2>Готов к игре?</h2><p>Забронируй компьютер сейчас — первые 500 бонусов уже ждут тебя.</p></div>
+          <button type="button" class="btn btn--lg" style="background:#fff;color:#111" data-book>Забронировать ПК</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== Подвал ====================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="logo"><span class="logo__mark">N</span><span class="logo__text"><span data-setting="clubName">NEXUS</span><small>computer club</small></span></a>
+          <p class="footer__about">Компьютерный клуб нового поколения. Работаем круглосуточно, проводим турниры и корпоративы.</p>
+          <div class="socials" aria-label="Мы в соцсетях">
+            <a href="#" aria-label="ВКонтакте" data-soon>VK</a><a href="#" aria-label="Telegram" data-soon>TG</a><a href="#" aria-label="YouTube" data-soon>YT</a><a href="#" aria-label="Twitch" data-soon>TW</a>
+          </div>
+        </div>
+        <div><h4>Клуб</h4><nav class="footer__links"><a href="#zones">Игровые зоны</a><a href="#tariffs">Тарифы</a><a href="#promo">Акции</a><a href="#reviews">Отзывы</a></nav></div>
+        <div><h4>Гостям</h4><nav class="footer__links"><a href="#/cabinet">Личный кабинет</a><a href="#/register">Регистрация</a><a href="#faq">Частые вопросы</a><button type="button" data-rules>Правила клуба</button></nav></div>
+        <div><h4>Контакты</h4><div class="footer__links"><a data-setting-href="tel" data-setting="phone"></a><a data-setting-href="mailto" data-setting="email"></a><span class="muted" data-setting="address"></span></div></div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> <span data-setting="clubName">NEXUS</span>. Все права защищены. Учебный проект.</span>
+        <span><button type="button" class="link-btn" data-privacy style="background:none;border:0;color:inherit;cursor:pointer;padding:0">Политика конфиденциальности</button> · <a href="#/admin">Вход для персонала</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  </div>
+  <!-- /view-landing -->
+
+
+  <!-- ████████████████████████  ЭКРАН 2: ВХОД И РЕГИСТРАЦИЯ  ████████████████████████ -->
+  <div class="view" id="view-auth" hidden>
+    <div class="auth">
+      <aside class="auth__aside">
+        <a href="#/" class="logo"><span class="logo__mark">N</span><span class="logo__text">NEXUS<small>computer club</small></span></a>
+        <div>
+          <h1 class="auth__title">Твой игровой <span class="gradient-text">аккаунт</span> в клубе</h1>
+          <p class="auth__lead">Один аккаунт для бронирования, оплаты игрового времени, заказов в баре и бонусной программы.</p>
+          <ul class="auth__perks">
+            <li><span>📅</span>Бронирование ПК онлайн за 30 секунд</li>
+            <li><span>💎</span>5% бонусами с каждой оплаты</li>
+            <li><span>🏆</span>Скидка до 15% с уровнем Platinum</li>
+            <li><span>🍕</span>Заказ еды и напитков прямо к компьютеру</li>
+          </ul>
+        </div>
+        <p class="muted small mb-0">© NEXUS · Пароли хранятся в зашифрованном виде (хэш + соль)</p>
+      </aside>
+
+      <div class="auth__main">
+        <a href="#/" class="auth__back">← На главную</a>
+        <div class="auth-card">
+          <div class="auth-card__head"><h2 id="authTitle">С возвращением!</h2><p id="authSub">Войдите, чтобы бронировать ПК и управлять балансом</p></div>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" data-auth-tab="login" role="tab">Вход</button>
+            <button type="button" class="tab" data-auth-tab="register" role="tab">Регистрация</button>
+          </div>
+
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="field"><label for="lgLogin">Логин, телефон или e-mail</label><input class="input" id="lgLogin" autocomplete="username" maxlength="60"></div>
+            <div class="field"><label for="lgPass">Пароль</label>
+              <div class="input-group"><input class="input" id="lgPass" type="password" autocomplete="current-password" maxlength="60">
+                <button type="button" class="input-group__btn" data-toggle-pass aria-label="Показать пароль">Показать</button></div></div>
+            <div class="auth-form__row">
+              <label class="checkbox"><input type="checkbox" id="lgRemember"> <span>Запомнить меня на 30 дней</span></label>
+              <button type="button" class="link-btn" id="forgotBtn">Забыли пароль?</button>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Войти</button>
+          </form>
+
+          <form class="auth-form" id="registerForm" novalidate hidden>
+            <div class="field"><label for="rgName">Имя и фамилия</label><input class="input" id="rgName" autocomplete="name" maxlength="40"></div>
+            <div class="field-row">
+              <div class="field"><label for="rgLogin">Логин</label><input class="input" id="rgLogin" autocomplete="username" maxlength="20"></div>
+              <div class="field"><label for="rgPhone">Телефон</label><input class="input" id="rgPhone" autocomplete="tel"></div>
+            </div>
+            <div class="field"><label for="rgEmail">E-mail</label><input class="input" id="rgEmail" type="email" autocomplete="email" maxlength="60"></div>
+            <div class="field"><label for="rgPass">Пароль</label>
+              <div class="input-group"><input class="input" id="rgPass" type="password" autocomplete="new-password" maxlength="60">
+                <button type="button" class="input-group__btn" data-toggle-pass aria-label="Показать пароль">Показать</button></div>
+              <div class="strength" id="rgStrength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="field__hint" id="rgStrengthText">Минимум 6 символов, буквы и цифры</span></div>
+            <div class="field"><label for="rgPass2">Повторите пароль</label><input class="input" id="rgPass2" type="password" autocomplete="new-password" maxlength="60"></div>
+            <div class="field"><label class="checkbox"><input type="checkbox" id="rgAgree"> <span>Мне есть 14 лет, я принимаю <button type="button" class="link-btn" data-rules>правила клуба</button> и <button type="button" class="link-btn" data-privacy>политику конфиденциальности</button></span></label></div>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">Создать аккаунт · +500 бонусов</button>
+          </form>
+
+          <p class="auth-footer"><a href="#/">← Вернуться на сайт клуба</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /view-auth -->
+
+
+  <!-- ████████████████████████  ЭКРАН 3: ЛИЧНЫЙ КАБИНЕТ КЛИЕНТА  ████████████████████████ -->
+  <div class="view" id="view-cabinet" hidden>
+    <div class="app">
+      <aside class="sidebar" aria-label="Меню личного кабинета">
+        <a href="#/" class="logo"><span class="logo__mark">N</span><span class="logo__text">NEXUS<small>личный кабинет</small></span></a>
+        <nav class="side-nav">
+          <a href="#/cabinet/overview" class="side-link" data-sec="overview"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Обзор</a>
+          <a href="#/cabinet/bookings" class="side-link" data-sec="bookings"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Бронирования</a>
+          <a href="#/cabinet/topup" class="side-link" data-sec="topup"><svg class="ico" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>Пополнить баланс</a>
+          <a href="#/cabinet/bar" class="side-link" data-sec="bar"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>Бар</a>
+          <a href="#/cabinet/history" class="side-link" data-sec="history"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>История операций</a>
+          <a href="#/cabinet/profile" class="side-link" data-sec="profile"><svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Профиль</a>
+        </nav>
+        <div class="sidebar__foot">
+          <span class="side-link" style="cursor:default"><span class="muted small" id="cSideName"></span></span>
+          <a href="#/" class="side-link"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>На сайт клуба</a>
+          <button type="button" class="side-link" id="cLogout"><svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Выйти</button>
+        </div>
+      </aside>
+      <div class="sidebar-overlay"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <button type="button" class="side-toggle" aria-label="Открыть меню"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          <h1 class="topbar__title" id="cTitle">Обзор</h1>
+          <div class="topbar__right">
+            <a href="#/cabinet/topup" class="topbar__chip">💳 <span id="cTopBalance">0 ₸</span></a>
+            <span class="topbar__chip topbar__chip--hide-sm">💎 <span id="cTopBonus">0</span> <small>бонусов</small></span>
+            <a href="#/cabinet/profile" class="topbar__user" title="Мой профиль"><span class="avatar" id="cAvatar">?</span><div><b id="cUserName"></b><small id="cUserLevel"></small></div></a>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- Обзор -->
+          <section class="psec" id="c-overview"><div id="cOverview"></div></section>
+
+          <!-- Бронирования -->
+          <section class="psec" id="c-bookings">
+            <div class="section__bar">
+              <div class="chips" id="cBkFilter">
+                <button type="button" class="chip is-active" data-f="all">Все</button>
+                <button type="button" class="chip" data-f="upcoming">Предстоящие</button>
+                <button type="button" class="chip" data-f="done">Завершённые</button>
+                <button type="button" class="chip" data-f="cancelled">Отменённые</button>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" id="cBkNew">+ Новая бронь</button>
+            </div>
+            <div class="table-wrap" id="cBkTable"></div>
+            <p class="muted small mt-2">Отмена более чем за 1 час до начала — возврат 100%, менее чем за час — 50%. Бронь снимается, если вы не пришли в течение 30 минут.</p>
+          </section>
+
+          <!-- Пополнение -->
+          <section class="psec" id="c-topup">
+            <div class="grid grid-2">
+              <form class="card" id="cTopupForm" novalidate>
+                <h3 class="card__title mb-2">Сумма пополнения</h3>
+                <div class="amounts" id="cAmounts">
+                  <button type="button" class="amount-btn" data-amount="1000">1 000 ₸</button>
+                  <button type="button" class="amount-btn" data-amount="2000">2 000 ₸</button>
+                  <button type="button" class="amount-btn" data-amount="5000">5 000 ₸</button>
+                  <button type="button" class="amount-btn" data-amount="10000">10 000 ₸</button>
+                  <button type="button" class="amount-btn" data-amount="20000">20 000 ₸</button>
+                </div>
+                <div class="field"><label for="cAmount">Или введите свою сумму, ₸</label><input class="input" id="cAmount" type="number" min="500" max="200000" step="100"></div>
+                <div class="field"><span class="field__label">Способ оплаты</span>
+                  <div class="pay-methods">
+                    <label class="pay-method"><input type="radio" name="cMethod" value="card" checked><span><em>💳</em>Банковская карта<small>Visa, Mastercard</small></span></label>
+                    <label class="pay-method"><input type="radio" name="cMethod" value="kaspi"><span><em>🔴</em>Kaspi QR<small>Через приложение Kaspi.kz</small></span></label>
+                    <label class="pay-method"><input type="radio" name="cMethod" value="halyk"><span><em>🟢</em>Halyk Bank<small>Через Homebank</small></span></label>
+                  </div></div>
+                <div class="field"><label for="cPromo">Промокод</label>
+                  <div class="promo-row"><input class="input" id="cPromo" maxlength="16" placeholder="Например, WELCOME" autocomplete="off"><button type="button" class="btn btn--outline" id="cPromoApply">Применить</button></div></div>
+                <p class="muted small">Оплата проходит через защищённый платёжный шлюз (в учебной версии — имитация). Данные карты не передаются в клуб.</p>
+              </form>
+              <div class="card">
+                <h3 class="card__title mb-2">Итого</h3>
+                <div class="summary mb-2" id="cTopupSummary"></div>
+                <button type="submit" form="cTopupForm" class="btn btn--primary btn--block btn--lg" id="cPayBtn">Оплатить</button>
+                <hr class="divider">
+                <div class="section-label">Действующие акции</div>
+                <div class="list">
+                  <div class="list__item"><span class="badge badge--primary mono">WELCOME</span><div class="grow"><small>+500 ₸ при пополнении от 1 500 ₸ (один раз)</small></div></div>
+                  <div class="list__item"><span class="badge badge--success mono">NEXUS20</span><div class="grow"><small>+20% при пополнении от 5 000 ₸ (один раз)</small></div></div>
+                  <div class="list__item"><span class="badge badge--warning mono">NIGHT10</span><div class="grow"><small>+10% при пополнении от 3 000 ₸</small></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Бар -->
+          <section class="psec" id="c-bar">
+            <div class="shop-layout">
+              <div>
+                <div class="chips mb-2" id="cBarCats"></div>
+                <div class="products" id="cProducts"></div>
+              </div>
+              <div class="grid">
+                <div class="card cart" id="cCart"></div>
+                <div class="card"><h3 class="card__title mb-1">Мои заказы</h3><div id="cOrders"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- История -->
+          <section class="psec" id="c-history">
+            <div class="section__bar">
+              <div class="filters">
+                <select class="input" id="cHType" aria-label="Тип операции">
+                  <option value="all">Все операции</option><option value="topup">Пополнения</option><option value="promo">Промокоды</option>
+                  <option value="session">Сеансы</option><option value="booking">Бронирования</option><option value="shop">Бар</option>
+                  <option value="refund">Возвраты</option><option value="bonus">Обмен бонусов</option>
+                </select>
+                <input class="input" type="date" id="cHFrom" aria-label="С даты">
+                <input class="input" type="date" id="cHTo" aria-label="По дату">
+              </div>
+              <div class="flex gap-1 wrap items-center"><span id="cHStats" class="flex gap-1 wrap"></span><button type="button" class="btn btn--outline btn--sm" id="cHExport">⬇ Экспорт CSV</button></div>
+            </div>
+            <div class="table-wrap" id="cHTable"></div>
+            <div id="cHPager"></div>
+          </section>
+
+          <!-- Профиль -->
+          <section class="psec" id="c-profile"><div id="cProfile"></div></section>
+        </main>
+      </div>
+    </div>
+  </div>
+  <!-- /view-cabinet -->
+
+
+  <!-- ████████████████████████  ЭКРАН 4: ПАНЕЛЬ АДМИНИСТРАТОРА  ████████████████████████ -->
+  <div class="view" id="view-admin" hidden>
+    <div class="app">
+      <aside class="sidebar" aria-label="Меню администратора">
+        <a href="#/admin" class="logo"><span class="logo__mark">N</span><span class="logo__text">NEXUS<small>control panel</small></span></a>
+        <nav class="side-nav">
+          <div class="side-nav__title">Клуб</div>
+          <a href="#/admin/dashboard" class="side-link" data-sec="dashboard"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Дашборд</a>
+          <a href="#/admin/map" class="side-link" data-sec="map"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Карта клуба</a>
+          <a href="#/admin/bookings" class="side-link" data-sec="bookings"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Бронирования</a>
+          <a href="#/admin/clients" class="side-link" data-sec="clients"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Клиенты</a>
+          <a href="#/admin/bar" class="side-link" data-sec="bar"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>Бар и склад<span class="count" id="aCntOrders"></span></a>
+          <div class="side-nav__title">Управление</div>
+          <a href="#/admin/finance" class="side-link" data-sec="finance"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>Финансы и смены</a>
+          <a href="#/admin/tariffs" class="side-link" data-sec="tariffs"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>Тарифы и промо</a>
+          <a href="#/admin/messages" class="side-link" data-sec="messages"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>Обращения<span class="count" id="aCntMsg"></span></a>
+          <a href="#/admin/logs" class="side-link" data-sec="logs"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Журнал действий</a>
+          <a href="#/admin/settings" class="side-link" data-sec="settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Настройки</a>
+        </nav>
+        <div class="sidebar__foot">
+          <a href="#/admin/profile" class="side-link" data-sec="profile"><svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Мой профиль</a>
+          <a href="#/" class="side-link"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Открыть сайт</a>
+          <button type="button" class="side-link" id="aLogout"><svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Выйти</button>
+        </div>
+      </aside>
+      <div class="sidebar-overlay"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <button type="button" class="side-toggle" aria-label="Открыть меню"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          <h1 class="topbar__title" id="aTitle">Дашборд</h1>
+          <div class="topbar__right">
+            <span class="topbar__chip--hide-sm" id="aShift"></span>
+            <a href="#/admin/map" class="topbar__chip topbar__chip--hide-sm">🖥️ <span id="aLoadChip"></span></a>
+            <span class="topbar__chip topbar__clock" id="aClock">--:--:--</span>
+            <a href="#/admin/profile" class="topbar__user" title="Мой профиль"><span class="avatar" id="aAvatar">A</span><div><b id="aUserName"></b><small>Администратор</small></div></a>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- Дашборд -->
+          <section class="psec" id="a-dashboard">
+            <div class="grid grid-5 mb-grid" id="aKpis"></div>
+            <div class="grid grid-3 mb-grid">
+              <div class="card span-2"><div class="card__head"><h3 class="card__title">Выручка за 7 дней</h3><a href="#/admin/finance" class="btn btn--ghost btn--sm">Подробнее →</a></div><div class="chart"><canvas id="chRevenue" aria-label="График выручки по дням" role="img"></canvas></div></div>
+              <div class="card"><div class="card__head"><h3 class="card__title">Выручка по зонам</h3></div>
+                <div class="chart chart--donut"><canvas id="chZones" aria-label="Доля выручки по зонам" role="img"></canvas></div>
+                <ul class="donut-legend mt-2" id="zonesLegend"></ul></div>
+            </div>
+            <div class="grid grid-3 mb-grid">
+              <div class="card span-2"><div class="card__head"><h3 class="card__title">Средняя загрузка по часам (7 дней)</h3><span class="muted small">Планирование персонала и акций</span></div><div class="chart"><canvas id="chLoad" aria-label="Загрузка клуба по часам" role="img"></canvas></div></div>
+              <div class="card"><div class="card__head"><h3 class="card__title">Скоро освободятся</h3><a href="#/admin/map" class="btn btn--ghost btn--sm">Карта →</a></div><div class="list" id="aEnding"></div></div>
+            </div>
+            <div class="grid grid-2">
+              <div class="card"><div class="card__head"><h3 class="card__title">Новые заказы бара</h3></div><div class="list" id="aDashOrders"></div></div>
+              <div class="card"><div class="card__head"><h3 class="card__title">Последние события</h3><a href="#/admin/logs" class="btn btn--ghost btn--sm">Журнал →</a></div><div class="list" id="aEvents"></div></div>
+            </div>
+          </section>
+
+          <!-- Карта -->
+          <section class="psec" id="a-map">
+            <div class="section__bar">
+              <div class="filters">
+                <div class="tabs tabs--inline" id="aMapView" aria-label="Вид карты">
+                  <button type="button" class="tab" data-view="plan">🗺 Схема</button>
+                  <button type="button" class="tab" data-view="grid">▦ Плитки</button>
+                </div>
+                <div class="chips" id="aMapZones"></div>
+                <select class="input" id="aMapStatus" aria-label="Статус">
+                  <option value="all">Все статусы</option><option value="free">Свободные</option><option value="busy">Занятые</option>
+                  <option value="reserved">Скоро бронь</option><option value="maintenance">Обслуживание</option>
+                </select>
+                <div class="search"><input class="input" id="aMapSearch" placeholder="№ ПК или имя клиента" aria-label="Поиск по карте"></div>
+              </div>
+              <div class="map-summary" id="aMapSummary"></div>
+            </div>
+            <div id="aMap"></div>
+            <p class="muted small">Нажмите на компьютер, чтобы запустить, продлить или завершить сеанс, пересадить клиента или отправить удалённую команду. Мигающая рамка — до конца сеанса меньше 10 минут.</p>
+          </section>
+
+          <!-- Бронирования -->
+          <section class="psec" id="a-bookings">
+            <div class="section__bar">
+              <div class="filters">
+                <input class="input" type="date" id="aBkDate" aria-label="Дата">
+                <select class="input" id="aBkStatus" aria-label="Статус брони">
+                  <option value="active">Актуальные</option><option value="upcoming">Ожидают</option><option value="done">Завершённые</option>
+                  <option value="cancelled">Отменённые</option><option value="missed">Неявки</option><option value="all">Все</option>
+                </select>
+                <div class="search"><input class="input" id="aBkSearch" placeholder="Клиент или № ПК" aria-label="Поиск броней"></div>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" id="aBkNew">+ Новая бронь</button>
+            </div>
+            <div id="aBkTable"></div>
+          </section>
+
+          <!-- Клиенты -->
+          <section class="psec" id="a-clients">
+            <div class="section__bar">
+              <div class="filters">
+                <div class="search"><input class="input" id="aClSearch" placeholder="Имя, логин, телефон, e-mail" aria-label="Поиск клиентов"></div>
+                <select class="input" id="aClFilter" aria-label="Фильтр">
+                  <option value="all">Все клиенты</option><option value="active">Сейчас в клубе</option><option value="balance">С положительным балансом</option>
+                  <option value="new">Новые (7 дней)</option><option value="blocked">Заблокированные</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" id="aClNew">+ Добавить клиента</button>
+            </div>
+            <div id="aClTable"></div>
+          </section>
+
+          <!-- Бар -->
+          <section class="psec" id="a-bar">
+            <div class="tabs mb-2" id="aBarTabs" style="max-width:420px"></div>
+            <div id="aBarBody"></div>
+          </section>
+
+          <!-- Тарифы -->
+          <section class="psec" id="a-tariffs">
+            <div class="grid grid-2 mb-grid" id="aZones"></div>
+            <div class="grid grid-3">
+              <div class="span-2"><div class="section__bar"><h3 class="card__title">Промокоды</h3><button type="button" class="btn btn--primary btn--sm" id="aPromoNew">+ Промокод</button></div><div id="aPromos"></div></div>
+              <div class="card"><h3 class="card__title mb-1">Уровни лояльности</h3><p class="muted small">Скидка уровня суммируется со скидкой пакета (максимум 30%). Бонусы — 5% от каждой оплаты.</p><div class="list" id="aLevels"></div></div>
+            </div>
+          </section>
+
+          <!-- Финансы -->
+          <section class="psec" id="a-finance">
+            <div class="card shift-card mb-grid" id="aShiftCard"></div>
+            <div class="section__bar">
+              <div class="chips" id="aPeriod">
+                <button type="button" class="chip" data-period="shift">Текущая смена</button>
+                <button type="button" class="chip is-active" data-period="today">Сегодня</button>
+                <button type="button" class="chip" data-period="yesterday">Вчера</button>
+                <button type="button" class="chip" data-period="week">7 дней</button>
+                <button type="button" class="chip" data-period="month">30 дней</button>
+              </div>
+              <button type="button" class="btn btn--outline btn--sm" id="aFinExport">⬇ Экспорт CSV</button>
+            </div>
+            <div class="grid grid-5 mb-grid" id="aFinStats"></div>
+            <div class="section__bar">
+              <h3 class="card__title">Операции</h3>
+              <div class="filters">
+                <select class="input" id="aFinType" aria-label="Тип операции">
+                  <option value="all">Все типы</option><option value="session">Сеансы</option><option value="booking">Брони</option><option value="shop">Бар</option>
+                  <option value="topup">Пополнения</option><option value="refund">Возвраты</option><option value="promo">Промокоды</option><option value="correction">Корректировки</option>
+                </select>
+                <div class="search"><input class="input" id="aFinSearch" placeholder="Поиск по описанию или клиенту" aria-label="Поиск операций"></div>
+              </div>
+            </div>
+            <div id="aFinTable"></div>
+            <div id="aFinPager" class="mb-3"></div>
+            <h3 class="card__title mb-1">История смен</h3>
+            <div id="aShifts"></div>
+          </section>
+
+          <!-- Обращения -->
+          <section class="psec" id="a-messages"><div class="grid" id="aMsgs"></div></section>
+
+          <!-- Журнал -->
+          <section class="psec" id="a-logs">
+            <div class="section__bar">
+              <div class="search"><input class="input" id="aLogSearch" placeholder="Поиск по действию или пользователю" aria-label="Поиск по журналу"></div>
+              <div class="flex gap-1"><button type="button" class="btn btn--outline btn--sm" id="aLogExport">⬇ CSV</button><button type="button" class="btn btn--danger btn--sm" id="aLogClear">Очистить</button></div>
+            </div>
+            <div id="aLogTable"></div>
+            <div id="aLogPager"></div>
+          </section>
+
+          <!-- Мой профиль -->
+          <section class="psec" id="a-profile"><div id="aProfile"></div></section>
+
+          <!-- Настройки -->
+          <section class="psec" id="a-settings">
+            <div class="grid grid-2">
+              <form class="card" id="aSettingsForm" novalidate>
+                <h3 class="card__title mb-2">Информация о клубе</h3>
+                <div class="field"><label for="asName">Название</label><input class="input" id="asName" name="clubName" maxlength="30"></div>
+                <div class="field"><label for="asAddr">Адрес</label><input class="input" id="asAddr" name="address" maxlength="80"></div>
+                <div class="field"><label for="asMetro">Как добраться</label><input class="input" id="asMetro" name="metro" maxlength="80"></div>
+                <div class="field-row">
+                  <div class="field"><label for="asPhone">Телефон</label><input class="input" id="asPhone" name="phone"></div>
+                  <div class="field"><label for="asEmail">E-mail</label><input class="input" id="asEmail" name="email" type="email"></div>
+                </div>
+                <div class="field"><label for="asHours">Режим работы</label><input class="input" id="asHours" name="hours" maxlength="60"></div>
+                <button type="submit" class="btn btn--primary">Сохранить</button>
+              </form>
+              <div class="grid">
+                <div class="card">
+                  <h3 class="card__title mb-2">Данные системы</h3>
+                  <div id="aDataInfo" class="mb-2"></div>
+                  <div class="flex gap-1 wrap">
+                    <button type="button" class="btn btn--outline btn--sm" id="aExport">⬇ Резервная копия (JSON)</button>
+                    <label class="btn btn--outline btn--sm">⬆ Восстановить из файла<input type="file" id="aImport" accept="application/json,.json" hidden></label>
+                  </div>
+                </div>
+                <div class="card" style="border-color:rgba(255,77,109,.35)">
+                  <h3 class="card__title mb-1 text-danger">Опасная зона</h3>
+                  <p class="muted small">Сброс удалит все изменения и вернёт демонстрационные данные: клиентов, сеансы, операции.</p>
+                  <button type="button" class="btn btn--danger btn--sm" id="aReset">Сбросить к демо-данным</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+  <!-- /view-admin -->
+
+  <script src="script.js"></script>
+</body>
+</html>
